@@ -8648,6 +8648,67 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1ede2c405aec41a4e821ab6b629bbc27, type: 3}
+--- !u!1001 &1277021793
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 747970045787729027, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
+      propertyPath: m_Name
+      value: Joya
+      objectReference: {fileID: 0}
+    - target: {fileID: 747970045787729027, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
+      propertyPath: m_TagString
+      value: Joya
+      objectReference: {fileID: 0}
+    - target: {fileID: 8495310053877883550, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.16355
+      objectReference: {fileID: 0}
+    - target: {fileID: 8495310053877883550, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8495310053877883550, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -8.03554
+      objectReference: {fileID: 0}
+    - target: {fileID: 8495310053877883550, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8495310053877883550, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8495310053877883550, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8495310053877883550, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8495310053877883550, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8495310053877883550, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8495310053877883550, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
 --- !u!4 &1286017640 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7086905971902354488, guid: 1ede2c405aec41a4e821ab6b629bbc27, type: 3}
@@ -15422,6 +15483,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1be68ea9297b2e4ebe5161106135fe4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControler
+  prefab: {fileID: 747970045787729027, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
 --- !u!4 &2115679501 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5135411903189082182, guid: f5cc408389291594d846707b0b555ac7, type: 3}
@@ -15745,3 +15807,4 @@ SceneRoots:
   - {fileID: 1732875721}
   - {fileID: 65386450}
   - {fileID: 1809069813}
+  - {fileID: 1277021793}

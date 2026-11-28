@@ -8,7 +8,7 @@ public class Rota : MonoBehaviour
     private float rotationy;
     void Start()
     {
-        rotationy = transform.rotation.y;
+        rotationy = transform.rotation.y + UnityEngine.Random.Range(-30f, 30f);
     }
 
     void Update()
