@@ -606,6 +606,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1990836372601339914, guid: 5a3d4171bc1fad549965e8bd94796346, type: 3}
+      propertyPath: energiaTotal
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990836372601339914, guid: 5a3d4171bc1fad549965e8bd94796346, type: 3}
+      propertyPath: energiaCamara
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990836372601339914, guid: 5a3d4171bc1fad549965e8bd94796346, type: 3}
+      propertyPath: energiaPorPaso
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4410696023265704310, guid: 5a3d4171bc1fad549965e8bd94796346, type: 3}
       propertyPath: m_Name
       value: Player
@@ -613,10 +625,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4410696023265704310, guid: 5a3d4171bc1fad549965e8bd94796346, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2110791032}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5a3d4171bc1fad549965e8bd94796346, type: 3}
 --- !u!1001 &65933504
 PrefabInstance:
@@ -15466,24 +15475,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1ede2c405aec41a4e821ab6b629bbc27, type: 3}
---- !u!1 &2110791031 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4410696023265704310, guid: 5a3d4171bc1fad549965e8bd94796346, type: 3}
-  m_PrefabInstance: {fileID: 65386450}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2110791032
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2110791031}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a1be68ea9297b2e4ebe5161106135fe4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerControler
-  prefab: {fileID: 747970045787729027, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
 --- !u!4 &2115679501 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5135411903189082182, guid: f5cc408389291594d846707b0b555ac7, type: 3}

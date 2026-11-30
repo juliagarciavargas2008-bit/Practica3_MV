@@ -8,81 +8,152 @@ using UnityEngine.InputSystem;
 
 public class PlayerControler : MonoBehaviour
 {
-    [SerializeField]
-    private GameObject prefab;
     private InputAction movimiento;
-    private InputAction pillarJoya;
+    private InputAction recogerJoya;
     private InputAction soltarJoya;
-    private GameObject joya;
-    private Vector2 accion;
-    private bool colision;
-    private bool hayjoya = false;
-   
+
+    [SerializeField]
+    private int energiaTotal;
+
+
 
     void Start()
     {
         movimiento = InputSystem.actions.FindAction("Move");
         if (movimiento != null) movimiento.Enable();
-        pillarJoya = InputSystem.actions.FindAction("PillarJoya");
-        if (pillarJoya != null) pillarJoya.Enable();
+        recogerJoya = InputSystem.actions.FindAction("RecogerJoya");
+        if (recogerJoya != null) recogerJoya.Enable();
         soltarJoya = InputSystem.actions.FindAction("SoltarJoya");
         if (soltarJoya != null) soltarJoya.Enable();
 
-    }
+        joyasrecogidas = new GameObject[energiaTotal / 20];
+        energia = energiaTotal;
+}
 
     void Update()
     {
-        Colisiones();
-        Acciones();
+        GestionMovimiento();
+        GestionJoya();
+        Debug.Log(energia);
     }
 
-    void Colisiones()
+
+    #region Movimiento
+    private Vector2 accion;
+    private bool colision;
+    private void GestionMovimiento()
+    {
+        if (movimiento.WasPressedThisFrame()) accion = movimiento.ReadValue<Vector2>();
+        else accion = new(0, 0);
+
+        Colisiones();
+        Rota();
+        Avanza();
+    }
+    private void Colisiones()
     {
         var posicion = transform.position;
-        colision = hayjoya = false;
-
-
-        var hits= Physics.RaycastAll(posicion + new Vector3 (0, 0.5f, 0), transform.forward , 1);
-        foreach (var hit in hits) //Objetos en la siguiente posicion
+        colision = false;
+        var hits = Physics.RaycastAll(posicion + new Vector3(0, 0.5f, 0), transform.forward, 1);
+        foreach (var hit in hits)
         {
             Collider collider = hit.collider;
             GameObject gameObject = collider.gameObject;
 
-            if (gameObject.CompareTag("Joya"));
-            else if (gameObject.GetComponent<Exit>()) Debug.Log("Exit");
-            else colision = true;
+            if (gameObject.GetComponent<Solido>() != null) colision = true;
         }
-        var esfera = Physics.OverlapSphere(posicion + new Vector3(0, 0.5f, 0), 1);
-        foreach (var elem in esfera) //Objetos en nuestra posicion
-        {
-            GameObject gameObject = elem.gameObject;
-            if (gameObject.CompareTag("Joya"))
-            {
-                joya = gameObject;
-                hayjoya = true;
-            }
-        }
-
     }
-    void Acciones()
+    private void Rota()
     {
-        if (movimiento.WasPressedThisFrame()) accion = movimiento.ReadValue<Vector2>();
-        else accion = new (0, 0);
-
-        if (!colision && accion.y > 0) transform.position += transform.forward; //W
-        else if (accion.x < 0) transform.Rotate(0, -90, 0); //A
-        else if (accion.x > 0) transform.Rotate(0, 90, 0); //D
-        else if (pillarJoya.WasPressedThisFrame() && hayjoya) //E
+        if (accion.x < 0) transform.Rotate(0, -90, 0); //A
+        if (accion.x > 0) transform.Rotate(0, 90, 0);  //D
+    }
+    private void Avanza()
+    {
+        if (!colision && accion.y > 0 && energia>0)
         {
-            Destroy(joya);
-            if (GameManager.instance!=null) GameManager.instance.JoyasEnLosBolsillos(1); //Suma 1 al bolsillo.
-        }
-        else if (soltarJoya.WasPressedThisFrame())//C
-        {
-                //if (GameManager.instance != null && GameManager.instance.JoyasEnLosBolsillos(0)!=0)//Poner limite con el GameManager
-                prefab.transform.position = transform.position;
-                Instantiate(prefab);
-                GameManager.instance.JoyasEnLosBolsillos(-1);
+            transform.position += transform.forward;
+            DecreaseEnergia(energiaPorPaso);
         }
     }
+    #endregion
+
+    #region Joyas
+    private int numJoyas = 0;
+    GameObject[] joyasrecogidas;
+
+
+    private void GestionJoya()
+    {
+        var hits = Physics.OverlapSphere(transform.position + new Vector3(0, 0.5f, 0), 1f);
+        foreach (var hit in hits)
+        {
+            if (hit.gameObject.CompareTag("Joya"))
+            {
+                RecogeJoya(hit.gameObject);
+            }
+            else if (hit.gameObject.gameObject.GetComponent<Fantasma>() != null) ; //LLamar al GameManager
+        }
+        SoltarJoya();
+    }
+    private void RecogeJoya(GameObject hit)
+    {
+        if (recogerJoya.WasPressedThisFrame() && energia>(20*(1+numJoyas)))
+        {
+            joyasrecogidas[numJoyas] = hit.gameObject;
+            hit.SetActive(false);
+            numJoyas++;
+        }
+    }
+    private void SoltarJoya() 
+    {
+        if (numJoyas > 0 && (soltarJoya.WasPressedThisFrame() || energia < 20 * (1 + numJoyas)))
+        {
+            numJoyas--;
+            var posicion = joyasrecogidas[numJoyas].transform.position;
+            posicion.x = transform.position.x;
+            posicion.z = transform.position.z;
+            joyasrecogidas[numJoyas].transform.position = posicion;
+            joyasrecogidas[numJoyas].SetActive(true);
+
+        }
+    }
+
+    public int NumJoyasAcarreadas()
+    {
+        return numJoyas;
+    }
+    #endregion
+
+    #region Camara
+    #endregion
+
+    #region Energia
+    [SerializeField]
+    private int energiaPorPaso;
+    [SerializeField]
+    private int energiaCamara;
+    private int energia;
+    private void DecreaseEnergia(int num) 
+    {
+        energia -= num + numJoyas;
+    }
+    private void DrecreaseEnergíaCamara()
+    {
+        energia -= energiaCamara;
+    }
+    public void RecargarEnergia()
+    {
+        energia = energiaTotal;
+    }
+    public int GetEnergia()
+    {
+        return energia;
+    }
+ 
+    #endregion
+
+
+
+
 }

@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5135411903189082182}
   - component: {fileID: 7110528448630613424}
+  - component: {fileID: -6886904370919822629}
+  - component: {fileID: 193454860330099255}
   m_Layer: 0
   m_Name: UnionMuro
   m_TagString: Untagged
@@ -54,6 +56,30 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.1, y: 1, z: 0.1}
   m_Center: {x: 0, y: 0.5, z: 0}
+--- !u!114 &-6886904370919822629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7460931641340775999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50ccc2877bb3a11428562156c81faf66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Transparentarse
+--- !u!114 &193454860330099255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7460931641340775999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b5c3dbc1fec6964998e0a8b89a4656f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Solido
 --- !u!1 &7760531720468442628
 GameObject:
   m_ObjectHideFlags: 0

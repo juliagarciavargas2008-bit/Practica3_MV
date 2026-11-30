@@ -82,13 +82,13 @@
                     "name": "Sprint",
                     "type": "Button",
                     "id": "641cd816-40e6-41b4-8c3d-04687c349290",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
                 },
                 {
-                    "name": "PillarJoya",
+                    "name": "RecogerJoya",
                     "type": "Button",
                     "id": "7957d61e-7f75-4780-bcb4-eb96efe94043",
                     "expectedControlType": "",
@@ -499,7 +499,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "PillarJoya",
+                    "action": "RecogerJoya",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

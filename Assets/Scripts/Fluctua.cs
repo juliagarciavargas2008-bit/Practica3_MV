@@ -14,13 +14,14 @@ public class Fluctua : MonoBehaviour
    
     void Start()
     {
-        positionx = transform.position.x;
-        positionz = transform.position.z;
+
         positiony = transform.position.y + Random.Range(-0.15f,0.15f) ;
     }
 
     void Update()
     {
+        positionx = transform.position.x;
+        positionz = transform.position.z;
         Vector3 dir = new Vector3(positionx, positiony + (amplitud * Mathf.Sin(frecuencia * Time.time)), positionz);
         transform.position = dir;
     }
