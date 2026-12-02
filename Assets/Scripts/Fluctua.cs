@@ -15,7 +15,7 @@ public class Fluctua : MonoBehaviour
     void Start()
     {
 
-        positiony = transform.position.y + Random.Range(-0.15f,0.15f) ;
+        positiony = Random.Range(positiony - 0.20f, positiony + 0.3f) ;
     }
 
     void Update()

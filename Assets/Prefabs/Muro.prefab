@@ -159,11 +159,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Transparentarse
 <<<<<<< HEAD
+<<<<<<< HEAD
   materialFinal: {fileID: 2100000, guid: 460c5070f3a468f43a1f4fe9d3fad870, type: 2}
   tiempoActivado: 3
   dibujo: {fileID: 1682634030307632341}
 =======
 >>>>>>> parent of d1487d2 (Player Controles ya tiene cámaras y la cámara ya sigue)
+=======
+  materialFinal: {fileID: 2100000, guid: 460c5070f3a468f43a1f4fe9d3fad870, type: 2}
+  tiempoActivado: 3
+>>>>>>> origin/main
 --- !u!114 &-5930849042647591632
 MonoBehaviour:
   m_ObjectHideFlags: 0

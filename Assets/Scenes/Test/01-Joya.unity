@@ -350,6 +350,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Joya
       objectReference: {fileID: 0}
+    - target: {fileID: 5287323004127793256, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
+      propertyPath: vueltasPorSegundo
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5287323004127793256, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
+      propertyPath: vueltasporSegundo
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8495310053877883550, guid: d5e64907e13ea834fb4b36d11f34e05e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

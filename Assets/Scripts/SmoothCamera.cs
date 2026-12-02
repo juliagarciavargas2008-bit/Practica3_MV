@@ -58,10 +58,17 @@ public class Camara : MonoBehaviour
     void Colision(Vector3 rayo)
     {
         Vector3 tamaño = (target.transform.position - transform.position);
+<<<<<<< HEAD
         var hits = Physics.RaycastAll(transform.position, rayo,1 );        foreach(var hit in hits)
         {
             var componente = hit.collider.gameObject.GetComponent<Transparentarse>();
             if (componente != null) componente.Transparentar();
+=======
+        var hits = Physics.RaycastAll(transform.position, rayo, 2);
+        foreach(var hit in hits)
+        {
+            Debug.Log (hit.collider.gameObject);
+>>>>>>> origin/main
         }
     }
 }

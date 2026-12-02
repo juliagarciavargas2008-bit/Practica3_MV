@@ -28,7 +28,7 @@ public class PlayerControler : MonoBehaviour
 
         joyasrecogidas = new GameObject[energiaTotal / 20];
         energia = energiaTotal;
-}
+    }
 
     void Update()
     {
@@ -46,14 +46,15 @@ public class PlayerControler : MonoBehaviour
         else accion = new(0, 0);
 
         Colisiones();
-        Rota();
-        Avanza();
+        if (accion.y > 0 && !colision) Avanza();
+        else if (accion.x < 0) Rota(-90); //A
+        else if (accion.x > 0) Rota(90); //D
     }
     private void Colisiones()
     {
-        var posicion = transform.position;
+        var posicion = transform.position + Vector3.up * 0.5f;
         colision = false;
-        var hits = Physics.RaycastAll(posicion + new Vector3(0, 0.5f, 0), transform.forward, 1);
+        var hits = Physics.RaycastAll(posicion, transform.forward, 1);
         foreach (var hit in hits)
         {
             Collider collider = hit.collider;
@@ -62,18 +63,14 @@ public class PlayerControler : MonoBehaviour
             if (gameObject.GetComponent<Solido>() != null) colision = true;
         }
     }
-    private void Rota()
+    private void Rota(float degrees)
     {
-        if (accion.x < 0) transform.Rotate(0, -90, 0); //A
-        if (accion.x > 0) transform.Rotate(0, 90, 0);  //D
+        transform.Rotate(new Vector3(0, degrees, 0));
     }
     private void Avanza()
     {
-        if (!colision && accion.y > 0 && energia>0)
-        {
-            transform.position += transform.forward;
-            DecreaseEnergia(energiaPorPaso);
-        }
+        transform.position += transform.forward;
+        DecreaseEnergia(energiaPorPaso);
     }
     #endregion
 
@@ -84,38 +81,31 @@ public class PlayerControler : MonoBehaviour
 
     private void GestionJoya()
     {
-        var hits = Physics.OverlapSphere(transform.position + new Vector3(0, 0.5f, 0), 1f);
+        Collider[] hits = Physics.OverlapSphere(transform.position + new Vector3(0, 0.5f, 0), 0.5f);
         foreach (var hit in hits)
         {
-            if (hit.gameObject.CompareTag("Joya"))
+            if (hit.gameObject.tag == "Joya")
             {
-                RecogeJoya(hit.gameObject);
+                if (recogerJoya.WasPressedThisFrame() && energia > (20 * (1 + numJoyas))) RecogeJoya(hit.gameObject);
             }
-            else if (hit.gameObject.gameObject.GetComponent<Fantasma>() != null) ; //LLamar al GameManager
+            else if (hit.gameObject.GetComponent<Fantasma>() != null) ; //LLamar al GameManager
         }
-        SoltarJoya();
+        if (numJoyas > 0 && (soltarJoya.WasPressedThisFrame() || energia < 20 * (1 + numJoyas))) SoltarJoya();
     }
     private void RecogeJoya(GameObject hit)
     {
-        if (recogerJoya.WasPressedThisFrame() && energia>(20*(1+numJoyas)))
-        {
             joyasrecogidas[numJoyas] = hit.gameObject;
             hit.SetActive(false);
             numJoyas++;
-        }
     }
-    private void SoltarJoya() 
+    private void SoltarJoya()
     {
-        if (numJoyas > 0 && (soltarJoya.WasPressedThisFrame() || energia < 20 * (1 + numJoyas)))
-        {
             numJoyas--;
             var posicion = joyasrecogidas[numJoyas].transform.position;
             posicion.x = transform.position.x;
             posicion.z = transform.position.z;
             joyasrecogidas[numJoyas].transform.position = posicion;
             joyasrecogidas[numJoyas].SetActive(true);
-
-        }
     }
 
     public int NumJoyasAcarreadas()
@@ -125,6 +115,25 @@ public class PlayerControler : MonoBehaviour
     #endregion
 
     #region Camara
+    [SerializeField]
+    private GameObject camera1;
+    [SerializeField]
+    private GameObject camera2;
+
+    private void SwitchCameras()
+    {
+        if (camera1.activeInHierarchy)
+        {
+            camera1.SetActive(false);
+            camera2.SetActive(true);
+        }
+        else
+        {
+            camera1.SetActive(true);
+            camera2.SetActive(false);
+        }
+    }
+
     #endregion
 
     #region Energia
@@ -133,7 +142,7 @@ public class PlayerControler : MonoBehaviour
     [SerializeField]
     private int energiaCamara;
     private int energia;
-    private void DecreaseEnergia(int num) 
+    private void DecreaseEnergia(int num)
     {
         energia -= num + numJoyas;
     }
@@ -145,11 +154,12 @@ public class PlayerControler : MonoBehaviour
     {
         energia = energiaTotal;
     }
+    public void MuertePorFaltaDeEnergia() { }
     public int GetEnergia()
     {
         return energia;
     }
- 
+
     #endregion
 
 
