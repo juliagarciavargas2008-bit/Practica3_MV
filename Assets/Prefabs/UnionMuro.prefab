@@ -69,7 +69,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Transparentarse
   materialFinal: {fileID: 2100000, guid: 460c5070f3a468f43a1f4fe9d3fad870, type: 2}
-  tiempoActivado: 3
+  tiempoActivado: 1
+  dibujo: {fileID: 7760531720468442628}
 --- !u!114 &193454860330099255
 MonoBehaviour:
   m_ObjectHideFlags: 0

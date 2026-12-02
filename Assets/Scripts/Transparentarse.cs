@@ -7,12 +7,15 @@ public class Transparentarse : MonoBehaviour
     private float tiempoentrada;
     [SerializeField]
     private float tiempoActivado;
+    [SerializeField]
+    private GameObject dibujo;
     private Material materialOriginal;
     private Renderer render;
+
     
     void Start()
     {
-        Renderer render = this.gameObject.GetComponent<Renderer>();
+        render = dibujo.gameObject.GetComponent<Renderer>();
         if (render != null) materialOriginal = render.material;
     }
 
@@ -23,9 +26,8 @@ public class Transparentarse : MonoBehaviour
             if (render != null) render.material = materialOriginal;
         }
     }
-    private void OnTriggerEnter(Collider other)
+    public void Transparentar()
     {
-        Debug.Log("Activado");
         tiempoentrada = Time.time;
         if (render != null ) render.material = materialFinal;
        
