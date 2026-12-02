@@ -2658,6 +2658,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f5cc408389291594d846707b0b555ac7, type: 3}
+--- !u!1 &386455173 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1682634030307632341, guid: 1ede2c405aec41a4e821ab6b629bbc27, type: 3}
+  m_PrefabInstance: {fileID: 515761858}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &390191824
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3471,6 +3476,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Muro
       objectReference: {fileID: 0}
+    - target: {fileID: 6077477105379879840, guid: 1ede2c405aec41a4e821ab6b629bbc27, type: 3}
+      propertyPath: dibujo
+      value: 
+      objectReference: {fileID: 386455173}
     - target: {fileID: 7086905971902354488, guid: 1ede2c405aec41a4e821ab6b629bbc27, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1

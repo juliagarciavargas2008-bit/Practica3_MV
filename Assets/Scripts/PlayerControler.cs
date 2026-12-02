@@ -34,7 +34,6 @@ public class PlayerControler : MonoBehaviour
     {
         GestionMovimiento();
         GestionJoya();
-        Debug.Log(energia);
     }
 
 
