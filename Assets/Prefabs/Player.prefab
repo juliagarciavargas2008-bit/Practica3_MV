@@ -95,6 +95,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1be68ea9297b2e4ebe5161106135fe4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControler
+  energiaTotal: 100
+  camera1: {fileID: 0}
+  camera2: {fileID: 0}
+  energiaPorPaso: 1
+  energiaCamara: 2
 --- !u!1001 &1704712127710382313
 PrefabInstance:
   m_ObjectHideFlags: 0

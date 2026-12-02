@@ -2,15 +2,32 @@ using UnityEngine;
 
 public class Transparentarse : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField]
+    Material materialFinal;
+    private float tiempoentrada;
+    [SerializeField]
+    private float tiempoActivado;
+    private Material materialOriginal;
+    private Renderer render;
+    
     void Start()
     {
-        
+        Renderer render = this.gameObject.GetComponent<Renderer>();
+        if (render != null) materialOriginal = render.material;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+        if (tiempoentrada + tiempoActivado < Time.time)
+        {
+            if (render != null) render.material = materialOriginal;
+        }
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        Debug.Log("Activado");
+        tiempoentrada = Time.time;
+        if (render != null ) render.material = materialFinal;
+       
     }
 }

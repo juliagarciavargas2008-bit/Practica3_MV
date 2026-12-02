@@ -68,6 +68,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50ccc2877bb3a11428562156c81faf66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Transparentarse
+  materialFinal: {fileID: 2100000, guid: 460c5070f3a468f43a1f4fe9d3fad870, type: 2}
+  tiempoActivado: 3
 --- !u!114 &193454860330099255
 MonoBehaviour:
   m_ObjectHideFlags: 0
