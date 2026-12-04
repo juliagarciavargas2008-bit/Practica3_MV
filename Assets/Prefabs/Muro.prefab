@@ -100,8 +100,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7086905971902354488}
   - component: {fileID: 6153723438957983165}
-  - component: {fileID: 6077477105379879840}
-  - component: {fileID: -5930849042647591632}
+  - component: {fileID: 7563945207217104219}
   m_Layer: 0
   m_Name: Muro
   m_TagString: Untagged
@@ -140,13 +139,13 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.9, y: 1, z: 0.1}
   m_Center: {x: 0, y: 0.5, z: 0}
---- !u!114 &6077477105379879840
+--- !u!114 &7563945207217104219
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -161,15 +160,3 @@ MonoBehaviour:
   materialFinal: {fileID: 2100000, guid: 460c5070f3a468f43a1f4fe9d3fad870, type: 2}
   tiempoActivado: 1
   dibujo: {fileID: 1682634030307632341}
---- !u!114 &-5930849042647591632
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1850901341964225911}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0b5c3dbc1fec6964998e0a8b89a4656f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Solido

@@ -2,15 +2,12 @@ using UnityEngine;
 
 public class Exit : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private Vector3 posSalida;
+
+    void onTriggerEnter()
     {
-        
+        posSalida = this.transform.forward;
+        if (GameManager.instance != null) JugadorFueraDelLaberinto(posSalida);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

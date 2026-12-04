@@ -58,9 +58,7 @@ public class PlayerControler : MonoBehaviour
         foreach (var hit in hits)
         {
             Collider collider = hit.collider;
-            GameObject gameObject = collider.gameObject;
-
-            if (gameObject.GetComponent<Solido>() != null) colision = true;
+            if (!collider.isTrigger) colision = true;
         }
     }
     private void Rota(float degrees)
@@ -161,6 +159,19 @@ public class PlayerControler : MonoBehaviour
     }
 
     #endregion
+
+    public void EnterLevel(Vector3 posSalida)
+    {
+        foreach ( GameObject joya in joyasrecogidas)
+        {
+            Destroy ( joya );
+        }
+        numJoyas = 0;
+
+        RecargarEnergia();
+        transform.Rotate(0, 180, 0);
+        transform.position = posSalida;
+    }
 
 
 
