@@ -2,12 +2,11 @@ using UnityEngine;
 
 public class Exit : MonoBehaviour
 {
-    private Vector3 posSalida;
 
-    void onTriggerEnter()
+    void OnTriggerEnter(Collider other)
     {
-        posSalida = this.transform.forward;
-        if (GameManager.instance != null) JugadorFueraDelLaberinto(posSalida);
+        var player = other.gameObject.GetComponent<PlayerControler>();
+        if (GameManager.instance != null) GameManager.instance.JugadorFueraDelLaberinto(player.NumJoyasAcarreadas(), this.transform);
     }
 
 }

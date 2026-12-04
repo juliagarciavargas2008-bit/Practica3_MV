@@ -98,6 +98,7 @@ MonoBehaviour:
   energiaTotal: 100
   camera1: {fileID: 0}
   camera2: {fileID: 0}
+  delayCameraInSecs: 3
   energiaPorPaso: 1
   energiaCamara: 2
 --- !u!1001 &1704712127710382313
