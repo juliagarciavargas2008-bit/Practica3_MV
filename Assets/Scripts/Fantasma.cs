@@ -33,7 +33,11 @@ public class Fantasma : MonoBehaviour
             if (!hit.collider.isTrigger) colision = true;
             else if (hit.collider.gameObject.GetComponent<PlayerControler>() != null)
             {
-                if (GameManager.instance != null) GameManager.instance.JugadorCapturado();
+                if (GameManager.instance != null)
+                {
+                    GameManager.instance.JugadorCapturado();
+                    this.enabled = false;
+                }
             }
             //LLamr al GameManager;
             else if (hit.collider.gameObject.GetComponent<Exit>() != null) colision = true;

@@ -8,19 +8,38 @@ using UnityEngine.InputSystem;
 
 public class PlayerControler : MonoBehaviour
 {
+    // acciones
+
     private InputAction movimiento;
     private InputAction recogerJoya;
     private InputAction soltarJoya;
     private InputAction cambioCamaras;
 
+    //atributos serializados
+
     [SerializeField]
     private int energiaTotal;
+    [SerializeField]
+    private GameObject camera1;
+    [SerializeField]
+    private GameObject camera2;
+    [SerializeField]
+    private float delayCameraInSecs;
 
+    //atributos privados
 
+    private GameObject[] joyasrecogidas;
+    private Vector2 accion;
+    private float tiempoUltimaActivacion;
+    private int numJoyas;
+    private int energia;
+    private bool colision;
+    private bool topcamara;
 
     void Start()
     {
-        movimiento = InputSystem.actions.FindAction("Move");
+        //inicializar todas las acciones que se necesitan
+        movimiento = InputSystem.actions.FindAction("Move");    
         if (movimiento != null) movimiento.Enable();
         recogerJoya = InputSystem.actions.FindAction("RecogerJoya");
         if (recogerJoya != null) recogerJoya.Enable();
@@ -29,8 +48,11 @@ public class PlayerControler : MonoBehaviour
         cambioCamaras = InputSystem.actions.FindAction("Enter");
         if (cambioCamaras != null) cambioCamaras.Enable();
 
-        joyasrecogidas = new GameObject[energiaTotal / 20];
-        energia = energiaTotal;
+        joyasrecogidas = new GameObject[energiaTotal / 20]; //contenedor de las joyas
+        energia = energiaTotal;                             //se pone la energía disponible al máximo al comienzo
+        numJoyas = 0;
+        tiempoUltimaActivacion = 0;
+        topcamara = false;
     }
 
     void Update()
@@ -45,8 +67,6 @@ public class PlayerControler : MonoBehaviour
 
 
     #region Movimiento
-    private Vector2 accion;
-    private bool colision;
     private void GestionMovimiento()
     {
         if (movimiento.WasPressedThisFrame()) accion = movimiento.ReadValue<Vector2>();
@@ -75,15 +95,12 @@ public class PlayerControler : MonoBehaviour
     private void Avanza()
     {
         transform.position += transform.forward;
-        DecreaseEnergia(energiaPorPaso);
+        DecreaseEnergia(1 + numJoyas);
     }
     #endregion
 
     #region Joyas
-    private int numJoyas = 0;
-    GameObject[] joyasrecogidas;
-
-
+    
     private void GestionJoya()
     {
         Collider[] hits = Physics.OverlapSphere(transform.position + new Vector3(0, 0.5f, 0), 0.5f);
@@ -92,6 +109,7 @@ public class PlayerControler : MonoBehaviour
             if (hit.gameObject.tag == "Joya")
             {
                 if (recogerJoya.WasPressedThisFrame() && energia > (20 * (1 + numJoyas))) RecogeJoya(hit.gameObject);
+                Debug.Log("joya");
             }
             else if (hit.gameObject.GetComponent<Fantasma>() != null)
             {
@@ -131,14 +149,6 @@ public class PlayerControler : MonoBehaviour
     #endregion
 
     #region Camara
-    [SerializeField]
-    private GameObject camera1;
-    [SerializeField]
-    private GameObject camera2;
-    [SerializeField]
-    private float delayCameraInSecs;
-    private float tiempoUltimaActivacion = 0;
-    private bool topcamara = false;
 
     private void GestionCamara()
     {
@@ -146,7 +156,7 @@ public class PlayerControler : MonoBehaviour
         {
             tiempoUltimaActivacion = Time.time;
             SwitchCameras();
-            DecreaseEnergia(energiaCamara);
+            DecreaseEnergia(2);
         }
         if (topcamara && tiempoUltimaActivacion + delayCameraInSecs < Time.time)
         {
@@ -173,29 +183,27 @@ public class PlayerControler : MonoBehaviour
     #endregion
 
     #region Energia
-    [SerializeField]
-    private int energiaPorPaso;
-    [SerializeField]
-    private int energiaCamara;
-    private int energia;
+   
     private void DecreaseEnergia(int num)
     {
-        energia -= num + numJoyas;
+        energia -= num;
         if (GameManager.instance != null) GameManager.instance.ActualizaEnergia(energia);
     }
-    private void DrecreaseEnergíaCamara()
-    {
-        energia -= energiaCamara;
-        if (GameManager.instance != null) GameManager.instance.ActualizaEnergia(energia);
-
-    }
+    
     public void RecargarEnergia()
     {
         energia = energiaTotal;
         if (GameManager.instance != null) GameManager.instance.ActualizaEnergia(energia);
 
     }
-    public void MuertePorFaltaDeEnergia() { }
+    public bool MuertePorFaltaDeEnergia()
+    {
+        if (energia == 0)
+        {
+            return true;
+        }
+        return false;
+    }
     public int GetEnergia()
     {
         return energia;
@@ -205,10 +213,7 @@ public class PlayerControler : MonoBehaviour
 
     public void EnterLaberinto(Transform posSalida)
     {
-        foreach (GameObject joya in joyasrecogidas)
-        {
-            Destroy(joya);
-        }
+        DestruirJoyas();
         numJoyas = 0;
 
         RecargarEnergia(); 

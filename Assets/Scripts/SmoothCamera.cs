@@ -42,7 +42,7 @@ public class Camara : MonoBehaviour
         distToTarget = (transform.position - target.position).magnitude;
     }
 
-    void SmoothLookAt()
+    private void SmoothLookAt()
     {
         //Creamos un vector desde la cámara hacia el jugador
         Vector3 relPlayerPosition = target.position - transform.position + 0.5f * Vector3.up;
@@ -55,7 +55,7 @@ public class Camara : MonoBehaviour
         Colision(relPlayerPosition);
     }
 
-    void Colision(Vector3 rayo)
+    private void Colision(Vector3 rayo)
     {
         Vector3 tamaño = (target.transform.position - transform.position);
         var hits = Physics.RaycastAll(transform.position, rayo, 1);
