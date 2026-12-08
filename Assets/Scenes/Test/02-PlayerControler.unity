@@ -608,7 +608,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 681079392291879884, guid: 5a3d4171bc1fad549965e8bd94796346, type: 3}
       propertyPath: m_PlayAutomatically
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1990836372601339914, guid: 5a3d4171bc1fad549965e8bd94796346, type: 3}
       propertyPath: camera1
@@ -16060,6 +16060,6 @@ SceneRoots:
   - {fileID: 1396422661}
   - {fileID: 1224441529}
   - {fileID: 1732875721}
-  - {fileID: 65386450}
   - {fileID: 1809069813}
+  - {fileID: 65386450}
   - {fileID: 1277021793}

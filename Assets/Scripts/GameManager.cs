@@ -43,38 +43,20 @@ public class GameManager : MonoBehaviour
         entrada = UnityEngine.Object.FindAnyObjectByType<Exit>().gameObject;
         capturado = false;
 
-        if (entrada == null)
-        {
-            Debug.Log("el laberinto no tiene entrada");
-        }
-        else
-        {
-            posSalida = entrada.transform;
-        }
-        if (player != null)
-        {
-            energia = player.GetEnergia();
-        }
-        if (GuiEnergia != null)
-        {
-            GuiEnergia.text = "Enería: " + energia;
-        }
-        if (GuiJoyas != null)
-        {
-            GuiJoyas.text = "Joyas: " + joyas;
-        }
-        if (GameOver != null)
-        {
-            GameOver.SetActive(false);
-        }
-        if (GameWon  != null)
-        {
-            GameWon.SetActive(false);
-        }
-        if (Exit != null)
-        {
-            Exit.SetActive(false);
-        }
+        if (entrada == null) Debug.Log("el laberinto no tiene entrada");
+        else posSalida = entrada.transform;
+
+        if (player != null) energia = player.GetEnergia();
+        if (GuiEnergia != null) GuiEnergia.text = "Enería: " + energia;
+
+        if (GuiJoyas != null) GuiJoyas.text = "Joyas restantes: " + joyas;
+  
+        if (GameOver != null) GameOver.SetActive(false);
+
+        if (GameWon  != null) GameWon.SetActive(false);
+
+        if (Exit != null) Exit.SetActive(false);
+
     }
     void Update()
     {
@@ -96,13 +78,13 @@ public class GameManager : MonoBehaviour
     }
     public void ActualizarJoyas()
     {
-        if (GuiJoyas != null) GuiJoyas.text = "Joyas: " + joyas;
+        if (GuiJoyas != null) GuiJoyas.text = "Joyas restantes: " + joyas;
     }
     public void JugadorFueraDelLaberinto(int joyasAcarreadas)
     {
         joyas -= joyasAcarreadas;
-        player.enabled = false; 
-        Exit.SetActive(true); //Panel de que se ha salido
+        player.enabled = false;
+        if (!(joyas == 0)) Exit.SetActive(true); //Panel de que se ha salido
         ActualizarJoyas();
     }
     public void EnterLevel()
@@ -117,12 +99,16 @@ public class GameManager : MonoBehaviour
         player.enabled = false;
         GameOver.SetActive(true); //Paneles de has perdido
     }
-    public void Reiniciar()
+    public void Iniciar()
     {
         SceneManager.LoadScene(0);
     }
     public void Menu()
     {
-        SceneManager.LoadScene(1 );
+        SceneManager.LoadScene(1);
+    }
+    public void Creditos()
+    {
+        SceneManager.LoadScene(2);
     }
 }

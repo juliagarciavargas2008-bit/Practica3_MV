@@ -109,14 +109,13 @@ public class PlayerControler : MonoBehaviour
             if (hit.gameObject.tag == "Joya")
             {
                 if (recogerJoya.WasPressedThisFrame() && energia > (20 * (1 + numJoyas))) RecogeJoya(hit.gameObject);
-                Debug.Log("joya");
             }
             else if (hit.gameObject.GetComponent<Fantasma>() != null)
             {
                 if (GameManager.instance != null) GameManager.instance.JugadorCapturado();
             }
         }
-        if (numJoyas > 0 && (soltarJoya.WasPressedThisFrame() || energia < 20 * (1 + numJoyas))) SoltarJoya();
+        if (numJoyas > 0 && (soltarJoya.WasPressedThisFrame() || energia < 20 * (numJoyas))) SoltarJoya();
     }
     private void RecogeJoya(GameObject hit)
     {
@@ -132,6 +131,7 @@ public class PlayerControler : MonoBehaviour
         posicion.z = transform.position.z;
         joyasrecogidas[numJoyas].transform.position = posicion;
         joyasrecogidas[numJoyas].SetActive(true);
+        joyasrecogidas[numJoyas] = null;
     }
 
     public int NumJoyasAcarreadas()

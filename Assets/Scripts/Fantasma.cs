@@ -27,7 +27,7 @@ public class Fantasma : MonoBehaviour
         bool colision = false;
 
         transform.Rotate(0, 90, 0);
-        var hits = Physics.RaycastAll(transform.position + Vector3.up*0.5f, transform.forward, 1);
+        var hits = Physics.RaycastAll(transform.position + Vector3.up*0.5f, transform.forward, 0.70f);
         foreach(var hit in hits)
         {
             if (!hit.collider.isTrigger) colision = true;
@@ -36,10 +36,8 @@ public class Fantasma : MonoBehaviour
                 if (GameManager.instance != null)
                 {
                     GameManager.instance.JugadorCapturado();
-                    this.enabled = false;
                 }
             }
-            //LLamr al GameManager;
             else if (hit.collider.gameObject.GetComponent<Exit>() != null) colision = true;
         }
         if (!colision) transform.position += transform.forward;

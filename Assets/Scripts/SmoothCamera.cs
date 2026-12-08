@@ -2,7 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem.LowLevel;
 
-public class Camara : MonoBehaviour
+public class SmoothCemara : MonoBehaviour
 {
     [SerializeField]
     private Transform target;
